@@ -3,7 +3,8 @@ import { renderQRCodeSVG } from './src/qrcode.mjs';
 
 const ext = typeof browser !== 'undefined' ? browser : chrome;
 const WEB_INSPECTOR_BASE = 'https://nativetv.app/tools/hls-stream-tester/';
-const APP_STORE_URL = 'https://apps.apple.com/app/id6810691537';
+const APP_STORE_URL = 'https://nativetv.app/go/streamlens?src=streamlens&cpp=live';
+const UNIVERSAL_OPEN_BASE = 'https://nativetv.app/open';
 
 const els = {
   streamCount: document.getElementById('stream-count'),
@@ -319,13 +320,16 @@ function renderActiveQr() {
   els.qrTabApp.classList.toggle('active', !isStream);
   els.qrTabApp.setAttribute('aria-selected', String(!isStream));
 
-  const payload = isStream ? currentQrStreamUrl : APP_STORE_URL;
+  const streamOpenUrl = currentQrStreamUrl
+    ? `${UNIVERSAL_OPEN_BASE}?url=${encodeURIComponent(currentQrStreamUrl)}&src=streamlens`
+    : APP_STORE_URL;
+  const payload = isStream ? streamOpenUrl : APP_STORE_URL;
   try {
     const { svg } = renderQRCodeSVG(payload, { size: 184, quietZone: 3 });
     mountSafeSvg(els.qrSvgWrap, svg);
     els.qrCaption.textContent = isStream
-      ? 'Scan with iPhone/iPad Camera to copy or open this stream URL on Apple TV & Native IPTV.'
-      : 'Scan to install Native IPTV on Apple TV 4K, iPhone, iPad & Mac (App Store id6810691537).';
+      ? 'Scan with iPhone/iPad Camera to open this stream directly in Native IPTV (Universal Link).'
+      : 'Scan to install Native IPTV on Apple TV 4K, iPhone, iPad & Mac.';
   } catch (err) {
     // Very long signed URLs (>367 bytes) fall back cleanly to App Store QR + Copy URL button
     const { svg } = renderQRCodeSVG(APP_STORE_URL, { size: 184, quietZone: 3 });
