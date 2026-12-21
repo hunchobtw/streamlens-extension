@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>StreamLens — HLS &amp; M3U8 Inspector</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <img src="icons/icon-32.png" alt="StreamLens" class="brand-icon" width="22" height="22" />
+        <div class="brand-text">
+          <h1>StreamLens</h1>
+          <span class="subtitle">HLS &amp; M3U8 Technical Inspector</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span id="stream-count" class="count-pill" title="Streams detected in active tab">0</span>
+        <button id="clear-btn" class="icon-btn" type="button" title="Clear detected streams for this tab" aria-label="Clear list">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <form id="manual-form" class="manual-bar" autocomplete="off">
+      <input
+        id="manual-url"
+        type="url"
+        placeholder="Paste any .m3u8, .m3u, or .mpd URL to inspect…"
+        spellcheck="false"
+        aria-label="Stream manifest URL"
+      />
+      <button type="submit" class="primary-btn">Inspect</button>
+    </form>
+
+    <main class="content">
+      <section id="streams-section" class="streams-list" aria-live="polite"></section>
+
+      <section id="empty-state" class="empty-state hidden">
+        <div class="empty-orb" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="12" cy="12" r="9"/>
+            <circle cx="12" cy="12" r="4"/>
+            <line x1="12" y1="3" x2="12" y2="5.5"/>
+            <line x1="12" y1="18.5" x2="12" y2="21"/>
+          </svg>
+        </div>
+        <h2>No manifests detected on this tab</h2>
+        <p>Start playback on a page that loads <code>.m3u8</code>, <code>.m3u</code>, or <code>.mpd</code> streams, or paste a stream URL above to inspect its ABR ladder, codecs, and CORS headers.</p>
+        <p class="compliance-note">Read-only technical inspector &middot; Zero downloading &middot; Zero tracking</p>
+      </section>
+
+      <section id="inspector-panel" class="inspector hidden" aria-label="Manifest details">
+        <div class="inspector-head">
+          <div>
+            <span id="inspector-kind" class="badge badge-accent">HLS Master</span>
+            <span id="inspector-cors" class="badge">CORS</span>
+            <span id="inspector-status" class="badge badge-muted">200</span>
+          </div>
+          <button id="close-inspector" class="ghost-btn" type="button">Close</button>
+        </div>
+        <div id="inspector-url" class="inspector-url"></div>
+        <div id="inspector-metrics" class="metrics-grid"></div>
+        <div id="inspector-tracks" class="tracks-row hidden"></div>
+        <div id="variants-wrap" class="variants-wrap hidden">
+          <div class="section-label">ABR Variants &amp; Codecs</div>
+          <table class="variants-table">
+            <thead>
+              <tr>
+                <th>Quality</th>
+                <th>Codecs</th>
+                <th>Bitrate</th>
+                <th>FPS</th>
+              </tr>
+            </thead>
+            <tbody id="variants-body"></tbody>
+          </table>
+        </div>
+        <details class="raw-details">
+          <summary>Raw manifest preview</summary>
+          <pre id="raw-manifest" class="raw-pre"></pre>
+        </details>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a href="https://nativetv.app/tools/hls-stream-tester/" target="_blank" rel="noopener noreferrer">Web HLS Inspector</a>
+      <span class="dot">&middot;</span>
+      <a href="https://apps.apple.com/app/id6810691537" target="_blank" rel="noopener noreferrer">Native IPTV (Apple TV &amp; Mac)</a>
+    </footer>
+  </div>
+
+  <!-- Local QR Modal (zero external QR API) -->
+  <div id="qr-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="qr-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="qr-title">Play on Apple TV / Mac</h3>
+        <button id="close-qr" class="icon-btn" type="button" aria-label="Close modal">✕</button>
+      </div>
+      <div class="segmented" role="tablist">
+        <button id="qr-tab-stream" class="seg-btn active" type="button" role="tab" aria-selected="true">Stream URL QR</button>
+        <button id="qr-tab-app" class="seg-btn" type="button" role="tab" aria-selected="false">Get Native IPTV</button>
+      </div>
+      <div id="qr-svg-wrap" class="qr-box"></div>
+      <p id="qr-caption" class="qr-caption"></p>
+      <div class="modal-actions">
+        <button id="qr-copy-btn" class="secondary-btn" type="button">Copy Stream URL</button>
+        <a id="qr-store-link" class="primary-link" href="https://apps.apple.com/app/id6810691537" target="_blank" rel="noopener noreferrer">Open App Store</a>
+      </div>
+      <p class="qr-footnote">Generated 100% locally in JavaScript &middot; Zero external QR API</p>
+    </div>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
