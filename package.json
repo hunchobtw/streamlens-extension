@@ -9,5 +9,5 @@
     "build": "bash build-zips.sh"
   },
   "license": "MIT",
-  "author": "Samuel Binisti <samuel.binisti@gmail.com>"
+  "author": "Samuel Binisti <support@nativetv.app>"
 }
