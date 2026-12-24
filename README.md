@@ -24,7 +24,7 @@
   - **Copy URL**
   - **Inspect Manifest**
   - **Test in Web HLS Inspector** → opens [`nativetv.app/tools/hls-stream-tester/`](https://nativetv.app/tools/hls-stream-tester/)
-  - **Play on Apple TV / Mac** → instant **100% local offline QR code** (pure JS ISO/IEC 18004 Reed-Solomon encoder, zero external API) + direct link to **[Native IPTV](https://apps.apple.com/app/id6810691537)** (`id6810691537`)
+  - **Play on Apple TV / Mac / Android** → instant **100% local offline QR code** (pure JS ISO/IEC 18004 Reed-Solomon encoder, zero external API) + direct links to **[Native IPTV](https://nativetv.app/)** on the [App Store (`id6810691537`)](https://apps.apple.com/app/id6810691537) and [Google Play (`com.samuelbinisti.nativeiptv`)](https://play.google.com/store/apps/details?id=com.samuelbinisti.nativeiptv)
 
 ---
 
@@ -55,9 +55,10 @@ This builds and validates:
 
 ## Works great with Native IPTV
 
-Need to test 4K HDR10, Dolby Vision, AV1, or multi-channel LPCM audio directly on your television or Mac?
+Need to test 4K HDR10, Dolby Vision, AV1, or multi-channel LPCM audio directly on your television, phone, tablet, or Mac?
 - **Web HLS Stream Tester (free, client-side)**: https://nativetv.app/tools/hls-stream-tester/
-- **Native IPTV for Apple TV 4K, iPhone, iPad & Mac**: https://apps.apple.com/app/id6810691537
+- **Native IPTV for Apple TV 4K, iPhone, iPad & Mac (App Store)**: https://apps.apple.com/app/id6810691537
+- **Native IPTV for Android, Android TV & Google TV (Google Play)**: https://play.google.com/store/apps/details?id=com.samuelbinisti.nativeiptv
 
 *(Strict BYOP: StreamLens and Native IPTV never provide, host, or recommend video content, channels, or playlists.)*
 
