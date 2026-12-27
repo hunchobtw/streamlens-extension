@@ -16,8 +16,8 @@ unzip -tq dist/streamlens-firefox.zip && unzip -tq dist/streamlens-chrome-edge.z
 
 | Artifact | Target Store(s) | Key Manifest Specifics | Verified SHA-256 (v1.0.0) |
 | --- | --- | --- | --- |
-| `dist/streamlens-firefox.zip` | **Firefox Add-ons (AMO)** | `background.scripts` (ESM), `gecko.id = "streamlens@nativetv.app"`, `strict_min_version = "121.0"`, `data_collection_permissions.required = ["none"]` | `c22a6c1d8b7bde810e29f8db8f473106347a33ad9f81bc9b7af37db1e476e5a8` |
-| `dist/streamlens-chrome-edge.zip` | **Microsoft Edge Add-ons** & **Chrome Web Store** | `background.service_worker` (ESM), no `browser_specific_settings` key (zero Chromium manifest warnings) | `a15a9ce3a23cda9bd77092a0f2bc838730d2d9e654476ef58a68a9f98444b2cf` |
+| `dist/streamlens-firefox.zip` | **Firefox Add-ons (AMO)** | `background.scripts` (ESM), `gecko.id = "streamlens@nativetv.app"`, `strict_min_version = "121.0"`, `data_collection_permissions.required = ["none"]` | `8bfd3fa4212038e22530b23b1d9243c4038da75d4047057744a76a832cb47b42` |
+| `dist/streamlens-chrome-edge.zip` | **Microsoft Edge Add-ons** & **Chrome Web Store** | `background.service_worker` (ESM), no `browser_specific_settings` key (zero Chromium manifest warnings) | `2a3d991f638f8fddc894cec87170e1e4b4286e09402bcd56a3b30bca96a3fcb3` |
 
 ### Required Shared URLs & Contact Metadata
 - **Privacy Policy URL:** `https://nativetv.app/privacy/`
@@ -60,14 +60,14 @@ unzip -tq dist/streamlens-firefox.zip && unzip -tq dist/streamlens-chrome-edge.z
 
 Capture clean dark-mode screenshots using the official Apple BipBop fMP4 / Mux Big Buck Bunny public test streams (zero copyrighted third-party video frames):
 
-| Asset | Dimensions | Format | Required By | Recommended Scene |
+| Asset | Dimensions | Format | Required By | File Path |
 | --- | --- | --- | --- | --- |
-| **Extension Icon** | `128×128` px (`icons/icon-128.png`) | PNG (alpha) | AMO, Edge, CWS | Already generated in `icons/icon-128.png` |
-| **Screenshot 1 (Hero)** | `1280×800` px | PNG / JPEG (no alpha for CWS) | AMO, Edge, CWS | Popup open on `nativetv.app/tools/hls-stream-tester/` showing detected `.m3u8` badge + active stream list |
-| **Screenshot 2 (Inspector)** | `1280×800` px | PNG / JPEG | AMO, Edge, CWS | Manifest Inspector drawer expanded with 4K/HDR ABR bitrate ladder, codec badges, FPS & CORS status |
-| **Screenshot 3 (QR Handoff)** | `1280×800` px | PNG / JPEG | AMO, Edge, CWS | Local SVG QR Handoff panel (`/open` Apple TV / iOS / Mac handoff) + 1-click Web HLS Inspector button |
-| **Small Promo Tile** | `440×280` px | PNG (24-bit, no alpha) | Edge, CWS | Dark OLED card (`#050711`) with StreamLens icon + *"HLS, M3U8 & DASH Technical Inspector"* |
-| **Edge Store Logo** | `300×300` px | PNG | Edge Add-ons | High-res StreamLens icon on dark rounded tile |
+| **Extension Icon** | `128×128` px | PNG (alpha) | AMO, Edge, CWS | `icons/icon-128.png` |
+| **Screenshot 1 (Hero)** | `1280×800` px | 24-bit RGB PNG (no alpha) | AMO, Edge, CWS | `store-assets/screenshot-1-hls-inspector.png` |
+| **Screenshot 2 (Inspector)** | `1280×800` px | 24-bit RGB PNG (no alpha) | AMO, Edge, CWS | `store-assets/screenshot-2-codecs-bitrate.png` |
+| **Screenshot 3 (QR Handoff)** | `1280×800` px | 24-bit RGB PNG (no alpha) | AMO, Edge, CWS | `store-assets/screenshot-3-qr-handoff.png` |
+| **Small Promo Tile** | `440×280` px | 24-bit RGB PNG (no alpha) | Edge, CWS | `store-assets/promo-tile-440x280.png` |
+| **Edge Store Logo** | `300×300` px | PNG (alpha) | Edge Add-ons | `store-assets/edge-logo-300x300.png` |
 
 ---
 

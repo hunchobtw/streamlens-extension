@@ -163,7 +163,7 @@ function renderStreamList(streams) {
     const tvBtn = document.createElement('button');
     tvBtn.type = 'button';
     tvBtn.className = 'act-btn';
-    tvBtn.textContent = 'Apple TV / Mac QR';
+    tvBtn.textContent = 'Apple TV / Android QR';
     tvBtn.addEventListener('click', () => openQrModal(stream.url));
 
     actions.append(copyBtn, inspectBtn, webBtn, tvBtn);
@@ -328,14 +328,14 @@ function renderActiveQr() {
     const { svg } = renderQRCodeSVG(payload, { size: 184, quietZone: 3 });
     mountSafeSvg(els.qrSvgWrap, svg);
     els.qrCaption.textContent = isStream
-      ? 'Scan with iPhone/iPad Camera to open this stream directly in Native IPTV (Universal Link).'
-      : 'Scan to install Native IPTV on Apple TV 4K, iPhone, iPad & Mac.';
+      ? 'Scan with iPhone, iPad, or Android Camera to open this stream in Native IPTV (Apple TV, iPhone, Mac & Android / Google TV).'
+      : 'Scan to install Native IPTV on Apple TV 4K, iPhone, iPad, Mac & Android / Google TV.';
   } catch (err) {
-    // Very long signed URLs (>367 bytes) fall back cleanly to App Store QR + Copy URL button
+    // Very long signed URLs (>367 bytes) fall back cleanly to smart store QR + Copy URL button
     const { svg } = renderQRCodeSVG(APP_STORE_URL, { size: 184, quietZone: 3 });
     mountSafeSvg(els.qrSvgWrap, svg);
     els.qrCaption.textContent =
-      'Stream URL exceeds QR byte limit — use "Copy Stream URL" below, or scan to open Native IPTV on Apple TV / Mac.';
+      'Stream URL exceeds QR byte limit — use "Copy Stream URL" below, or scan to install Native IPTV on Apple TV, iPhone, Mac & Android / Google TV.';
   }
 }
 

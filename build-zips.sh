@@ -42,7 +42,7 @@ delete m.browser_specific_settings;
 fs.writeFileSync(process.argv[1], JSON.stringify(m, null, 2) + "\n");
 ' "$CHROME_STAGE/manifest.json"
 
-(cd "$CHROME_STAGE" && zip -qr "$DIST_DIR/streamlens-chrome-edge.zip" .)
+(cd "$CHROME_STAGE" && zip -qr "$DIST_DIR/streamlens-chrome-edge.zip" . -x '*.DS_Store' '*__MACOSX*')
 
 # --- Build Firefox AMO MV3 bundle (gecko ID + background.scripts + data_collection_permissions) ---
 echo "4/4 Packaging Firefox AMO MV3 archive..."
@@ -68,7 +68,7 @@ m.browser_specific_settings = {
 fs.writeFileSync(process.argv[1], JSON.stringify(m, null, 2) + "\n");
 ' "$FIREFOX_STAGE/manifest.json"
 
-(cd "$FIREFOX_STAGE" && zip -qr "$DIST_DIR/streamlens-firefox.zip" .)
+(cd "$FIREFOX_STAGE" && zip -qr "$DIST_DIR/streamlens-firefox.zip" . -x '*.DS_Store' '*__MACOSX*')
 
 echo "Verifying archive integrity..."
 unzip -tq "$DIST_DIR/streamlens-chrome-edge.zip"
