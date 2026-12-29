@@ -56,7 +56,8 @@ This builds and validates:
 ## Works great with Native IPTV
 
 Need to test 4K HDR10, Dolby Vision, AV1, or multi-channel LPCM audio directly on your television, phone, tablet, or Mac?
-- **Web HLS Stream Tester (free, client-side)**: https://nativetv.app/tools/hls-stream-tester/
+- **Web M3U8 & HLS Stream Player / Tester (free, client-side)**: https://nativetv.app/tools/hls-stream-tester/
+- **All 16 Free Private IPTV, EPG, Codec & NAS Web Tools**: https://nativetv.app/tools/ (incl. [Apple TV 4K Codec Checker](https://nativetv.app/tools/apple-tv-codec-checker/) & [NAS SMBv3 URL Builder](https://nativetv.app/tools/nas-smb-url-builder/))
 - **Native IPTV for Apple TV 4K, iPhone, iPad & Mac (App Store)**: https://apps.apple.com/app/id6810691537
 - **Native IPTV for Android, Android TV & Google TV (Google Play)**: https://play.google.com/store/apps/details?id=com.samuelbinisti.nativeiptv
 
